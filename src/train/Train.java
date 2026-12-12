@@ -32,8 +32,13 @@ public class Train<T> {
     public boolean contains(T data) {
         Wagon current = root;
 
+        while (current != null) {
+            if (current.getData() == data)
+                return true; // juhu, gefunden
 
-
+            // oh nein, muss weiter gehen
+            current = current.getNext();
+        }
         return false;
     }
 
@@ -43,10 +48,16 @@ public class Train<T> {
 
     @Override
     public String toString() {
-        // TODO: Return the train as text, e.g. [Lok]-[Speisewagen]-[Schlafwagen].
-        //       Put each cargo in square brackets, a dash only between two wagons.
-        //       An empty train returns "(leeres Gleis)".
-        return "";
+        String result = "";
+        Wagon<T> current = root;
+        while (current != null) {
+            result += "[" + current.getData() + "]";
+            if (current.getNext() != null) {
+                result += "-";
+            }
+            current = current.getNext();
+        }
+        return result;
     }
 
     // ---------------------------------------------------------------
@@ -54,16 +65,48 @@ public class Train<T> {
     // ---------------------------------------------------------------
 
     public T get(int index) {
-        // TODO: Return the cargo at the given position; the locomotive has index 0.
-        //       Start at root and follow the coupling index times.
-        //       Throw an IndexOutOfBoundsException if index < 0 or index >= size.
-        return null;
+        if (index < 0 || index >= size) {
+            System.out.println("Index existiert nicht");
+            return null;
+        }
+        Wagon<T> current = root;
+        for (int i = 0; i < index; i++) {
+            current = current.getNext();
+        }
+        return current.getData();
     }
 
     public boolean remove(T data) {
-        // TODO: Uncouple the first wagon with this cargo: couple its predecessor to its successor.
-        //       Special cases: removing root (root moves on), removing last (predecessor becomes last),
-        //       train becomes empty (root and last null). Decrease size; return false if not found.
-        return false;
+        Wagon<T> previous = null;
+        Wagon<T> current = root;
+
+        // Wagon mit der Ladung suchen, Vorgaenger merken
+        while (current != null && !current.getData().equals(data)) {
+            previous = current;
+            current = current.getNext();
+        }
+
+        // nicht gefunden
+        if (current == null) {
+            return false;
+        }
+
+        if (previous == null) {
+            // Lok wird abgekuppelt: root wandert zum naechsten Wagon
+            root = current.getNext();
+        } else {
+            // Vorgaenger direkt mit dem Nachfolger verkuppeln
+            previous.setNext(current.getNext());
+        }
+
+        // letzter Wagon wird abgekuppelt: Vorgaenger wird zum neuen last
+        // (ist der Zug leer, ist previous null und damit auch last null)
+        if (current == last) {
+            last = previous;
+        }
+
+        current.setNext(null);
+        size--;
+        return true;
     }
 }

@@ -6,17 +6,40 @@ package train;
 public class TrainDemo {
 
     public static void main(String[] args) {
-        // TODO: Create a Train<String> and print the empty train -> (leeres Gleis).
-        //       Couple Lok, Speisewagen, Schlafwagen and Postwagen; print the train and "Laenge: " + size().
+        Train<String> zug = new Train<>();
+        System.out.println(zug);
+        System.out.println("Laenge: " + zug.size());
 
-        // TODO: Check whether "Speisewagen" and "Kohlewagen" are in the train and print both results:
-        //       Speisewagen: true, Kohlewagen: false
+        zug.add("Lok");
+        zug.add("Speisewagen");
+        zug.add("Schlafwagen");
+        zug.add("Postwagen");
+        System.out.println(zug);
+        System.out.println("Laenge: " + zug.size());
 
-        // TODO: Create a Train<Integer> (freight train) with 12, 30 and 8 tons and print it -> [12]-[30]-[8].
+        System.out.println("Speisewagen im Zug: " + zug.contains("Speisewagen"));
+        System.out.println("Kohlewagen im Zug: " + zug.contains("Kohlewagen"));
 
-        // Optional (Zusatz):
-        // TODO: Test get(1) and get(7) (catch the IndexOutOfBoundsException).
-        //       remove("Speisewagen"), remove("Postwagen"), add("Kohlewagen")
-        //       -> expected: [Lok]-[Schlafwagen]-[Kohlewagen]
+        // Gueterzug (Tonnen)
+        Train<Integer> gueter = new Train<>();
+        gueter.add(12);
+        gueter.add(30);
+        gueter.add(8);
+        System.out.println(gueter);
+        System.out.println("30 Tonnen im Zug: " + gueter.contains(30));
+
+        // Zusatz: get
+        System.out.println("Wagon 0: " + zug.get(0));
+        System.out.println("Wagon 3: " + zug.get(3));
+
+        // Zusatz: remove
+        zug.remove("Speisewagen");
+        System.out.println(zug);
+        zug.remove("Postwagen");
+        zug.add("Kohlewagen");
+        System.out.println(zug);
+        zug.remove("Lok");
+        System.out.println(zug);
+        System.out.println("Laenge: " + zug.size());
     }
 }
