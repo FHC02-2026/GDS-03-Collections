@@ -14,7 +14,7 @@ public class TrainDemo {
         zug.add("Speisewagen");
         zug.add("Schlafwagen");
         zug.add("Postwagen");
-        System.out.println(zug);
+        System.out.println(zug.toString());
         System.out.println("Laenge: " + zug.size());
 
         System.out.println("Speisewagen im Zug: " + zug.contains("Speisewagen"));
