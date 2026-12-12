@@ -14,22 +14,31 @@ public class Train<T> {
     // A new train is empty: root and last are null, size is 0 (default values).
 
     public void add(T data) {
-        // TODO: Create a new wagon with the given cargo and couple it at the end.
-        //       Empty train: root and last both point to the new wagon.
-        //       Otherwise: last.setNext(newWagon), then last = newWagon. Increase size in both cases.
+        Wagon newWagon = new Wagon(data);
+
+        if (root == null) {
+            root = newWagon;
+            last = newWagon;
+            newWagon.setNext(null);
+        }
+        else {
+            last.setNext(newWagon);
+            last = newWagon;
+            last.setNext(null);
+        }
+        size++;
     }
 
     public boolean contains(T data) {
-        // TODO: Traverse the train from root (current = current.getNext()) and compare each cargo.
-        //       Use equals (or Objects.equals), not ==. Return true as soon as a match is found.
-        //       Return false if the end of the train (null) is reached without a match.
+        Wagon current = root;
+
+
+
         return false;
     }
 
     public int size() {
-        // TODO: Return the number of wagons.
-        //       add() (and remove()) keep the attribute size up to date.
-        return 0;
+        return size;
     }
 
     @Override

@@ -10,23 +10,18 @@ public class Wagon<T> {
     private Wagon<T> next;   // the coupling to the next wagon (null = end of train)
 
     public Wagon(T data) {
-        // TODO: Store the given cargo in the attribute data.
-        //       A new wagon is not coupled to anything yet, so next stays null.
+        this.data = data;
     }
 
     public T getData() {
-        // TODO: Return the cargo of this wagon.
-        return null;
+        return data;
     }
 
     public Wagon<T> getNext() {
-        // TODO: Return the wagon coupled behind this one.
-        //       Returns null if this is the last wagon.
-        return null;
+        return next;
     }
 
     public void setNext(Wagon<T> next) {
-        // TODO: Couple the given wagon behind this one.
-        //       Passing null uncouples the wagon behind.
+        this.next = next;
     }
 }
