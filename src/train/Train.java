@@ -49,9 +49,12 @@ public class Train<T> {
     @Override
     public String toString() {
         String result = "";
+        if (root == null)
+            return "[leeres Gleis]";
+
         Wagon<T> current = root;
         while (current != null) {
-            result += "[" + current.getData() + "]";
+            result = result + "[" + current.getData() + "]";
             if (current.getNext() != null) {
                 result += "-";
             }
