@@ -24,5 +24,8 @@ public class DemoTicketSellerApp {
             System.out.println(e.toString());
         }
 
+
+        System.out.println("ec.getDifferentLocations() = " + ec.getDifferentLocations());
+        
     }
 }

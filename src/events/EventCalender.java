@@ -47,4 +47,16 @@ public class EventCalender {
         }
         return results;
     }
+
+    public ArrayList<String> getDifferentLocations(){
+        ArrayList<String> locations = new ArrayList<>();
+
+        for (Event e : events ){
+            if (!locations.contains(e.getLocation())) {
+                locations.add(e.getLocation());
+            }
+        }
+
+        return locations;
+    }
 }
