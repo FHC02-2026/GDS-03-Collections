@@ -17,5 +17,8 @@ public class DemoApp {
         System.out.println("dictionary.get(\"Baum\") = " + dictionary.get("Baum"));
         System.out.println("dictionary.get(\"Katze\") = " + dictionary.get("Katze"));
 
+        for (String element : dictionary.keySet()) {
+            System.out.println(element + "->" + dictionary.get(element));
+        }
     }
 }

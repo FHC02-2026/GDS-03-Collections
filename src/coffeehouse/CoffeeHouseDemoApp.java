@@ -1,6 +1,7 @@
 package coffeehouse;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 
 public class CoffeeHouseDemoApp {
@@ -21,6 +22,7 @@ public class CoffeeHouseDemoApp {
         soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
         soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
         soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
+        soldDrinks.add(new Drink("Melange", 1.9, false, 0, "x-large"));
 
         System.out.println("Verkaufte Getränke = " + soldDrinks.size());
 
@@ -83,6 +85,25 @@ public class CoffeeHouseDemoApp {
         HashSet<Drink> drinkHashSet = new HashSet<>();
         drinkHashSet.addAll(soldDrinks);
         System.out.println(drinkHashSet);
+
+        // gruppierung nach größe
+        // small: 3
+        // large: 7
+        // medium: 3
+        System.out.println("group by size");
+        HashMap<String, Integer> groupBySize = new HashMap<>();     // hilfsvariable
+        for (Drink d : soldDrinks) {                                // iterieren
+            if (groupBySize.containsKey(d.getSize())) {             // gibt es zum key, schon einen wert
+                int currentValue = groupBySize.get(d.getSize());    // wert auslesen
+                currentValue++;                                     // manipulieren
+                groupBySize.put(d.getSize(), currentValue);         // wert ablegen
+            }
+            else {                                                  // nein, key gibt es noch nicht
+                groupBySize.put(d.getSize(), 1);                    // mit startwert ablegen
+            }
+        }
+        System.out.println("groupBySize = " + groupBySize);
+
 
     }
 }
