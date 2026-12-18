@@ -1,5 +1,7 @@
 package coffeehouse;
 
+import java.util.Objects;
+
 public class Drink {
     private double price;
     private String name;
@@ -18,6 +20,18 @@ public class Drink {
 
         counter++;
         serialnumber = counter;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Drink drink = (Drink) o;
+        return Objects.equals(name, drink.name) && Objects.equals(size, drink.size);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, size);
     }
 
     public String toString() {

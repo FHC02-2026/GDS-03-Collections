@@ -1,6 +1,7 @@
 package coffeehouse;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 
 public class CoffeeHouseDemoApp {
     public static void main(String[] args) {
@@ -70,5 +71,18 @@ public class CoffeeHouseDemoApp {
             }
         }
         System.out.println("uniqueNameSizeElements = " + uniqueNameSizeElements);
+
+        System.out.println("---- unique elements with sets");
+        HashSet<String> uniqueNameSizeElementsWithSet = new HashSet<>();
+        for (Drink d : soldDrinks) {
+            String uniqueName = d.getName() + "-" + d.getSize();
+            uniqueNameSizeElementsWithSet.add(uniqueName);
+        }
+        System.out.println("uniqueNameSizeElements = " + uniqueNameSizeElementsWithSet);
+
+        HashSet<Drink> drinkHashSet = new HashSet<>();
+        drinkHashSet.addAll(soldDrinks);
+        System.out.println(drinkHashSet);
+
     }
 }
