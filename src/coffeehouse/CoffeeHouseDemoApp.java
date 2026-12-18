@@ -52,6 +52,23 @@ public class CoffeeHouseDemoApp {
         System.out.println("Espresso: " + counter);
 
         // average sold price
+        System.out.println("Durchschnittlicher Verkaufspreis");
+        double totalPrice = 0;
+        for (Drink d : soldDrinks) {
+            totalPrice += d.getPrice();
+        }
+        System.out.println("totalPrice / soldDrinks.size() = " + totalPrice / soldDrinks.size());
 
+
+        // alle unterschiedlichen ausgeben, unterschied ist nach "name und größe"
+        System.out.println("---- unique elements");
+        ArrayList<String> uniqueNameSizeElements = new ArrayList<>();
+        for (Drink d : soldDrinks) {
+            String uniqueName = d.getName() + "-" + d.getSize();
+            if (!uniqueNameSizeElements.contains(uniqueName)) {
+                uniqueNameSizeElements.add(uniqueName);
+            }
+        }
+        System.out.println("uniqueNameSizeElements = " + uniqueNameSizeElements);
     }
 }
