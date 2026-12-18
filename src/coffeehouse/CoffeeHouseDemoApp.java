@@ -1,0 +1,57 @@
+package coffeehouse;
+
+import java.util.ArrayList;
+
+public class CoffeeHouseDemoApp {
+    public static void main(String[] args) {
+
+        ArrayList<Drink> soldDrinks = new ArrayList<>();
+
+        soldDrinks.add(new Drink("Espresso", 1.2, false, 0, "small"));
+        soldDrinks.add(new Drink("Melange", 1.4, true, 4, "small"));
+        soldDrinks.add(new Drink("Espresso", 1.2, true, 0, "small"));
+        soldDrinks.add(new Drink("Espresso", 1.8, false, 0, "large"));
+        soldDrinks.add(new Drink("Espresso", 1.6, false, 0, "medium"));
+        soldDrinks.add(new Drink("Espresso", 1.6, false, 0, "medium"));
+        soldDrinks.add(new Drink("Espresso", 1.6, false, 0, "medium"));
+        soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
+        soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
+        soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
+        soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
+        soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
+        soldDrinks.add(new Drink("Melange", 1.9, false, 0, "large"));
+
+        System.out.println("Verkaufte Getränke = " + soldDrinks.size());
+
+        System.out.println("---- printing all with for-i");
+        for (int i = 0; i < soldDrinks.size(); i++) {
+            System.out.println(soldDrinks.get(i).toString());
+        }
+
+        for (Drink d : soldDrinks) {
+            System.out.println(d.toString());
+        }
+
+        // count of sold "Espressos"
+        System.out.println("Count of Espresso");
+        int counter = 0;
+        for (Drink d : soldDrinks) {
+            if (d.getName().equals("Espresso"))  {
+                counter++;
+            }
+        }
+        /*
+        for (int i = 0; i < soldDrinks.size(); i++) {
+            Drink d = soldDrinks.get(i);
+            if (d.getName().equals("Espresso"))  {
+                counter++;
+            }
+        }
+         */
+
+        System.out.println("Espresso: " + counter);
+
+        // average sold price
+
+    }
+}
